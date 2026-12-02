@@ -1,0 +1,341 @@
+{
+  "A_wdbc": {
+    "pairs_abs_r_gt_095": 15,
+    "r_mean_radius_mean_perimeter": 0.998,
+    "r_mean_radius_mean_area": 0.987,
+    "r_worst_perimeter_worst_concave_points": 0.82,
+    "r_mean_perimeter_mean_concave_points": 0.85,
+    "mean_of_mean_area": 654.9,
+    "mean_of_fractal_dimension_error": 0.0038,
+    "all_benign_accuracy": 0.627,
+    "top_feature": "worst_perimeter",
+    "top_train_auc": 0.978,
+    "top_val_auc": 0.967,
+    "n_strength_ge_09": 11,
+    "n_strength_lt_06": 4,
+    "weakest4": [
+      [
+        "symmetry_error",
+        0.558
+      ],
+      [
+        "texture_error",
+        0.528
+      ],
+      [
+        "smoothness_error",
+        0.526
+      ],
+      [
+        "mean_fractal_dimension",
+        0.502
+      ]
+    ],
+    "noise_auc_sd": 0.03,
+    "noise_strength_95pct": 0.557,
+    "noise_best_of_300_median": 0.593
+  },
+  "B_null_omics": {
+    "genes_p_lt_005": 56,
+    "expected_by_chance": 50.0,
+    "e4_round0_top20_p_min": 0.00083,
+    "e4_round0_top20_p_max": 0.021
+  },
+  "C_repeated": {
+    "within_patient_sd": 0.0091,
+    "overall_sd": 0.971
+  },
+  "D_e1": {
+    "splits200": {
+      "1": {
+        "train": 0.914,
+        "val": 0.883
+      },
+      "2": {
+        "train": 0.968,
+        "val": 0.938
+      },
+      "3": {
+        "train": 0.986,
+        "val": 0.936
+      },
+      "5": {
+        "train": 0.998,
+        "val": 0.924
+      },
+      "None": {
+        "train": 1.0,
+        "val": 0.923
+      }
+    },
+    "depth2_minus_unlimited_mean": 0.015,
+    "depth2_better_share": 0.72,
+    "diff_ge_0035_share": 0.15,
+    "gap_depth2": 0.03,
+    "gap_unlimited": 0.077,
+    "cv5x5_training_part": {
+      "1": {
+        "val": 0.877,
+        "sd": 0.029
+      },
+      "2": {
+        "val": 0.949,
+        "sd": 0.026
+      },
+      "3": {
+        "val": 0.947,
+        "sd": 0.027
+      },
+      "5": {
+        "val": 0.948,
+        "sd": 0.025
+      },
+      "10": {
+        "val": 0.941,
+        "sd": 0.025
+      },
+      "unlimited": {
+        "val": 0.941,
+        "sd": 0.025
+      }
+    },
+    "depth3_val_bootstrap95": [
+      0.881,
+      0.967
+    ],
+    "depth3_val_bootstrap_width": 0.085
+  },
+  "E_e2": {
+    "baseline": 0.892,
+    "changed": 58,
+    "up": 53,
+    "down": 4,
+    "same": 1,
+    "mean_auc_after_change": 0.913,
+    "profiles": {
+      "W0099": {
+        "label": "malignant",
+        "features": {
+          "worst_perimeter": {
+            "value": 109.5,
+            "above_share_own_class": 0.14,
+            "above_share_other_class": 0.94
+          },
+          "worst_area": {
+            "value": 826.4,
+            "above_share_own_class": 0.13,
+            "above_share_other_class": 0.93
+          },
+          "worst_concave_points": {
+            "value": 0.156,
+            "above_share_own_class": 0.29,
+            "above_share_other_class": 1.0
+          },
+          "mean_concave_points": {
+            "value": 0.058,
+            "above_share_own_class": 0.17,
+            "above_share_other_class": 0.96
+          }
+        },
+        "oof_logistic_p_malignant": 0.727,
+        "nn5_labels": [
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_abs_z": 1.12
+      },
+      "W0091": {
+        "label": "malignant",
+        "features": {
+          "worst_perimeter": {
+            "value": 107.5,
+            "above_share_own_class": 0.11,
+            "above_share_other_class": 0.93
+          },
+          "worst_area": {
+            "value": 830.9,
+            "above_share_own_class": 0.14,
+            "above_share_other_class": 0.95
+          },
+          "worst_concave_points": {
+            "value": 0.148,
+            "above_share_own_class": 0.19,
+            "above_share_other_class": 0.99
+          },
+          "mean_concave_points": {
+            "value": 0.075,
+            "above_share_own_class": 0.34,
+            "above_share_other_class": 1.0
+          }
+        },
+        "oof_logistic_p_malignant": 0.622,
+        "nn5_labels": [
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_abs_z": 0.97
+      },
+      "W0225": {
+        "label": "benign",
+        "features": {
+          "worst_perimeter": {
+            "value": 110.4,
+            "above_share_own_class": 0.95,
+            "above_share_other_class": 0.16
+          },
+          "worst_area": {
+            "value": 873.2,
+            "above_share_own_class": 0.98,
+            "above_share_other_class": 0.17
+          },
+          "worst_concave_points": {
+            "value": 0.109,
+            "above_share_own_class": 0.84,
+            "above_share_other_class": 0.05
+          },
+          "mean_concave_points": {
+            "value": 0.046,
+            "above_share_own_class": 0.89,
+            "above_share_other_class": 0.08
+          }
+        },
+        "oof_logistic_p_malignant": 0.167,
+        "nn5_labels": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_abs_z": 1.38
+      }
+    },
+    "W0099_other_splits": {
+      "n": 140,
+      "mean": 0.0009,
+      "up": 0.26,
+      "down": 0.24,
+      "any_change": 0.49
+    },
+    "15_random_samples": {
+      "mean": -0.0003,
+      "up": 0.09,
+      "down": 0.11,
+      "any_change": 0.21
+    }
+  },
+  "F_e3": {
+    "max_mean_shift_in_train_sd": 0.067,
+    "sd_ratio_min": 0.971,
+    "sd_ratio_max": 1.362
+  },
+  "G_e5": {
+    "group": {
+      "nn_is_same_patient": 0.0,
+      "val_rows_patient_seen": 0.0,
+      "knn15_train": 0.808,
+      "knn15_val": 0.481,
+      "logistic_train": 0.982,
+      "logistic_val": 0.53
+    },
+    "row": {
+      "nn_is_same_patient": 0.97,
+      "val_rows_patient_seen": 0.97,
+      "knn15_train": 0.747,
+      "knn15_val": 0.663,
+      "logistic_train": 0.92,
+      "logistic_val": 0.845
+    }
+  },
+  "H_e6": {
+    "null_auc_sd_80": 0.065,
+    "theory": {
+      "1": 0.5,
+      "5": 0.576,
+      "20": 0.621,
+      "100": 0.663,
+      "200": 0.678
+    },
+    "bonferroni_bar_200": 0.726,
+    "real_signal_holdout80": {
+      "holdout": 0.78,
+      "fresh": 0.637,
+      "true": 0.637,
+      "best_true": 0.664,
+      "avg_true": 0.583
+    },
+    "real_signal_holdout400": {
+      "holdout": 0.709,
+      "fresh": 0.653,
+      "true": 0.653,
+      "best_true": 0.664,
+      "avg_true": 0.583
+    }
+  },
+  "I_e7": {
+    "both_markers": {
+      "train": 0.9998,
+      "internal": 0.9997,
+      "new_site": 0.0005,
+      "coef": [
+        0.68,
+        5.04
+      ]
+    },
+    "biological_only": {
+      "train": 0.7168,
+      "internal": 0.7498,
+      "new_site": 0.6633,
+      "coef": [
+        0.88
+      ]
+    },
+    "means": {
+      "disease_marker": {
+        "orig_y0": -0.08,
+        "orig_y1": 1.05,
+        "new_y0": 0.19,
+        "new_y1": 0.9
+      },
+      "site_marker": {
+        "orig_y0": 0.02,
+        "orig_y1": 0.98,
+        "new_y0": 1.03,
+        "new_y1": 0.0
+      }
+    },
+    "prevalence": {
+      "orig": 0.52,
+      "new": 0.47
+    },
+    "single_feature_auc": {
+      "disease_marker": {
+        "orig": 0.75,
+        "new": 0.663
+      },
+      "site_marker": {
+        "orig": 1.0,
+        "new": 0.0
+      }
+    },
+    "domain_classifier_auc": 0.413,
+    "refit_within_new_site_auc": 1.0,
+    "offset_shift": {
+      "auc": 1.0,
+      "accuracy": 0.48,
+      "internal_accuracy": 0.995
+    },
+    "disease_marker_theoretical_auc": 0.722
+  },
+  "J_hanley": {
+    "10+10": 0.2,
+    "15+15": 0.162,
+    "50+50": 0.087
+  }
+}
