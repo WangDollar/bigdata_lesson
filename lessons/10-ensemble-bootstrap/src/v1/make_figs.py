@@ -7,7 +7,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
 
 WORK = Path(__file__).resolve().parent; RES = WORK / 'results'
-FIG = Path('/Users/dollar/Desktop/note/实践课作业/10. Ensemble/作业提交/figures'); FIG.mkdir(parents=True, exist_ok=True)
+FIG = WORK / 'figures'; FIG.mkdir(parents=True, exist_ok=True)
 plt.rcParams.update({'font.family': 'DejaVu Sans', 'font.size': 7.5, 'axes.titlesize': 8, 'axes.labelsize': 7.5,
                      'xtick.labelsize': 6.5, 'ytick.labelsize': 6.5, 'legend.fontsize': 6.5, 'savefig.dpi': 220,
                      'axes.spines.top': False, 'axes.spines.right': False, 'axes.linewidth': .6,

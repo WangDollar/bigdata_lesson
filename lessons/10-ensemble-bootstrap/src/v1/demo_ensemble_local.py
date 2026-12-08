@@ -19,10 +19,10 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVC
 from sklearn.tree import DecisionTreeClassifier
 
-BASE = Path("/Users/dollar/Desktop/note/实践课作业/10. Ensemble")
+BASE = Path(__file__).resolve().parents[2] / "data"  # 课程仓库内的 data/
 SEED = 1010
 # name -> (data folder, label column, group column or None)
-DATASETS = {"wdbc": ("data", "malignant", None), "ctg": ("data-ctg", "pathologic", "recording_id")}
+DATASETS = {"wdbc": ("wdbc", "malignant", None), "ctg": ("ctg", "pathologic", "recording_id")}
 
 def load(name):
     folder, label, group = DATASETS[name]

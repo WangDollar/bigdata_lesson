@@ -17,7 +17,7 @@ from sklearn.metrics import (accuracy_score, average_precision_score, balanced_a
 from sklearn.model_selection import StratifiedGroupKFold, StratifiedKFold
 from sklearn.inspection import permutation_importance
 
-DATA = Path('/Users/dollar/Desktop/note/实践课作业/10. Ensemble/data-ctg/student')
+DATA = Path(__file__).resolve().parents[2] / 'data' / 'ctg' / 'student'
 WORK = Path(__file__).resolve().parent
 OUT = WORK / 'results'; OUT.mkdir(exist_ok=True)
 SEED = 1010
