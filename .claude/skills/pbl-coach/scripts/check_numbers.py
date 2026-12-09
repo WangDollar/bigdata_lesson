@@ -24,9 +24,24 @@ NS_TEXT = {W + "t", M_TEXT}
 SCRIPT_CHARS = re.compile("([⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ᵀⁿ₀₁₂₃₄₅₆₇₈₉₊₋ᵢⱼₖₙ])")  # Unicode 上下标
 
 
+def extract_yaml_cover(text: str) -> tuple[str, str]:
+    """提取 YAML 头里会渲染到 Word 封面的字段值，其余头信息剥离，避免 --integers 封面误报。"""
+    m = re.match(r"\A---\n(.*?)\n---\n", text, flags=re.S)
+    if not m:
+        return "", text
+    cover_vals = []
+    for line in m.group(1).splitlines():
+        kv = re.match(r"^\s*(title|subtitle|author|date)\s*:\s*(.+?)\s*$", line)
+        if kv:
+            val = kv.group(2).strip().strip('"').strip("'")
+            cover_vals.append(val)
+    return "\n".join(cover_vals) + "\n", text[m.end():]
+
+
 def md_text(path: Path) -> str:
     text = path.read_text(encoding="utf-8")
-    text = re.sub(r"\A---\n.*?\n---\n", "", text, flags=re.S)       # YAML 头
+    cover, body = extract_yaml_cover(text)
+    text = cover + body
     text = re.sub(r"!\[([^\]]*)\]\([^)]*\)", r"\1", text)            # 图片：只留图注
     text = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", text)             # 链接：只留文字
     text = re.sub(r"<!--.*?-->", "", text, flags=re.S)               # 注释

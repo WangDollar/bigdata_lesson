@@ -113,7 +113,7 @@ description: 学生主导、AI 陪练的 PBL 作业学习流程，适用于本�
 
 ## 六、实验规则
 
-- **不改课程文件。** 用 `import` 调用课程脚本或工具模块（如 `src/course/lab_utils.py`）里的函数，或者复制到学生自己的目录再改。
+- **不改课程文件。** 用 `import` 调用课程脚本或工具模块（如 `src/course/lab_utils.py`）里的函数，或者复制到学生自己的目录再改。课程脚本里的数据路径或输出根目录过时时，在学生自己的 `src/` 写只读包装脚本，先 `import` 再在运行时覆写模块级路径变量；运行时加 `PYTHONDONTWRITEBYTECODE=1`（或事后清理），避免在老师目录下生成 `__pycache__`。
 - **Notebook 不原地执行。** 不用 `jupyter nbconvert --execute --inplace` 跑课程 Notebook，它会把输出写回老师的文件。复制到 `.tmp/lessonNN/` 再执行，或用 `--output` 写到别处，或者只 import 工具模块。一次只跑一个小节，对应“先预测，后运行”。
 - **不运行教师复现脚本**（如 `teacher_analysis.py`），它们会用到锁定数据或写出测试结果。
 - **探索产物写到仓库根目录的 `.tmp/lessonNN/`**（已在 .gitignore 里），定稿后再挪到本讲的 `outputs/`。
