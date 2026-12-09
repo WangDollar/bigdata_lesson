@@ -11,7 +11,7 @@
 
 ## 数据
 
-默认 WDBC，复用第 11 讲随仓库提供的 `../11. Over-fitting/data/wdbc.csv`。备选 Golub 白血病表达谱 `../3. High-dimension/data/leukemia.csv`（72 × 7129）。学生也可以用自己找的数据。
+默认 WDBC，复用第 11 讲随仓库提供的 `../11-over-fitting/data/wdbc.csv`。备选 Golub 白血病表达谱 `../06-multiple-testing/data/leukemia.csv`（72 × 7129）。学生也可以用自己找的数据。
 
 ## 运行
 
@@ -23,6 +23,6 @@ python scripts/run_experiments.py --experiment E1
 python scripts/run_experiments.py
 ```
 
-指定 `E1`、`E2` 或 `E3` 可单独运行。默认输出在仓库根目录 `.tmp/lesson12/default/`，运行无需联网。
+指定 `E1`、`E2` 或 `E3` 可单独运行。课程脚本 `scripts/run_experiments.py` 里的数据路径仍沿用旧目录名，若报找不到 wdbc.csv，改用包装脚本 `python src/run_l12.py --experiment all`，它在运行时改正路径，输出在仓库根目录 `.tmp/lesson12/default/`。默认输出在仓库根目录 `.tmp/lesson12/default/`，运行无需联网。
 
 课件由 `scripts/build_slides.py` 生成（另需 python-pptx 和 matplotlib），图片中间文件写到 `.tmp/lesson12/slide-figures/`。
