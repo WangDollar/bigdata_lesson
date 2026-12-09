@@ -29,6 +29,7 @@
 | 09 | [SVM 与 Margin](lessons/09-svm-margin) | [报告](lessons/09-svm-margin/report/第9讲作业_SVM与Margin.md) · [白板讲稿](lessons/09-svm-margin/report/口语稿_白板讲解.md) |
 | 10 | [集成学习与 Bootstrapping](lessons/10-ensemble-bootstrap) | [CTG 最终报告](lessons/10-ensemble-bootstrap/report/作业报告_集成学习与Bootstrapping_CTG.md) |
 | 11 | [欠拟合与过拟合的识别](lessons/11-over-fitting) | [报告](lessons/11-over-fitting/report/第11讲作业_欠拟合与过拟合.md) |
+| 12 | [过拟合的对抗：正则化与验证策略](lessons/12-Regulation) | [报告](lessons/12-Regulation/report/第12讲作业_正则化与验证策略.md) |
 
 索引只列已入库的讲次，按实际授课编号；第 6 讲的报告保留原文件名“第五课”。
 
