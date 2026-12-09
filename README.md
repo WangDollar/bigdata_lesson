@@ -1,76 +1,58 @@
 # 健康大数据与智能医学 · 实践课
 
-这门课每讲是一次 PBL：老师给工作单、数据和实验脚本，学生自学概念、跑对照实验、写作业报告，再到翻转课堂上讲、被追问。这个仓库按讲存放课程材料、我的分析代码和作业报告。
+这是我的 PBL（问题导向学习）课程记录。每讲从工作单里的问题出发，先理解概念和数据，再用对照实验检验自己的判断。仓库按讲整理课程材料、分析代码、图表和作业报告，也记录了我如何逐步把 AI 从“替我做”变成“陪我学”。
 
-## 课程进度
+**第一次看？** 可以先看[第 11 讲报告](lessons/11-over-fitting/report/第11讲作业_欠拟合与过拟合.md)：它用“模型看起来很好，为什么可能是假的？”串起七个对照实验，并记录了自改实验、评价流程设计和概念复盘。想把这套方法用到自己的作业，可以直接跳到下节。
 
-| 讲 | 主题 | 目录 | 作业报告 | 状态 |
-|---|---|---|---|---|
-| 2 | 变量类型与数据类型 | [`02-data-types`](lessons/02-data-types) | [第2课理解数据.docx](lessons/02-data-types/report/第2课理解数据.docx) | ✅ |
-| 4 | 高维数据与降维（PCA / UMAP） | [`04-high-dimension-reduction`](lessons/04-high-dimension-reduction) | [学生工作页作答.docx](lessons/04-high-dimension-reduction/report/高维数据与降维_学生工作页作答.docx) | ✅ |
-| 5 | 统计检验与假设设计 | [`05-hypothesis-testing`](lessons/05-hypothesis-testing) | [学生作答.md](lessons/05-hypothesis-testing/report/学生作答.md) | ✅ |
-| 6 | 多重检验校正 | [`06-multiple-testing`](lessons/06-multiple-testing) | [第五课作业_多重检验校正.md](lessons/06-multiple-testing/report/第五课作业_多重检验校正.md) | ✅ |
-| 7 | 机器学习基础与朴素贝叶斯 | [`07-naive-bayes`](lessons/07-naive-bayes) | [第7讲作业_朴素贝叶斯.docx](lessons/07-naive-bayes/report/第7讲作业_朴素贝叶斯.docx) | ✅ |
-| 8 | 线性模型、LDA 与 Logistic Regression | [`08-linear-models`](lessons/08-linear-models) | — | ⚠️ 只有课程材料 |
-| 9 | SVM 与 Margin | [`09-svm-margin`](lessons/09-svm-margin) | [第9讲作业_SVM与Margin.md](lessons/09-svm-margin/report/第9讲作业_SVM与Margin.md) | ✅ |
-| 10 | 集成学习与 Bootstrapping | [`10-ensemble-bootstrap`](lessons/10-ensemble-bootstrap) | [CTG 报告（最终版）](lessons/10-ensemble-bootstrap/report/作业报告_集成学习与Bootstrapping_CTG.md) | ✅ |
-| 11 | 欠拟合与过拟合的识别 | [`11-over-fitting`](lessons/11-over-fitting) | [第11讲作业_欠拟合与过拟合.md](lessons/11-over-fitting/report/第11讲作业_欠拟合与过拟合.md) | ✅ |
+## AI 陪练学习法 · `pbl-coach`
 
-> 讲次编号按实际上课顺序（老师少上了一节，和 plan.docx 大纲编号不完全对应）。第 6 讲的报告文件名沿用当时的“第五课”。
+**学生主导，AI 陪练。** 学生先讲自己的理解、预测和理由；AI 用数据或概念反例核对，一次只推进一步。做实验时先写下预测、定好对照，再看结果；做设计题时先讨论方案，不急着跑。复盘时保留“原来以为……后来发现……”，报告如实区分自己做了什么、AI 帮了什么。教师参考和锁定数据默认不打开。
 
-**推荐先看第 11 讲**：报告按“模型看起来很好，为什么可能是假的？”一条主线，把 E1–E7 七个对照实验串起来，另外有一个自改实验（改 E4 的筛选特征数 k）、一套嵌套交叉验证的评价流程（Q8），以及用自己原话写的概念小结表。
+这套方法从课程开始一路试、一路改，并不是第 11 讲才有。现存记录最早能追溯到第 2 讲：那时我开始自己定白板讲解的主线；后来把“先讨论再运行”“先弄懂概念和数据再做实验”“不提前打开测试集”等做法逐步固定下来。第 11 讲是一份比较完整的实践样例，而不是起点。详见[演进记录](.claude/skills/pbl-coach/references/evolution.md)。
 
-## 用 Claude 学一讲：`pbl-coach`
+### 怎么用
 
-[`.claude/skills/pbl-coach/`](.claude/skills/pbl-coach/SKILL.md) 是从第 11 讲的学习对话里整理出来的 Claude Code skill，做法是**学生主导、AI 陪练**：
+方法不依赖特定模型或工具。把 [`SKILL.md`](.claude/skills/pbl-coach/SKILL.md) 和本讲工作单交给你常用的 AI 助手，说明要学哪一讲、已经学到哪一步。能读仓库文件的助手可直接打开；不能读文件的，贴入相关内容即可。[配套模板](.claude/skills/pbl-coach/references)按需使用。`.claude/skills/` 是仓库里给 Claude Code 的加载入口，不是使用这套方法的前提。
 
-- 学生先讲自己的理解，AI 用本讲数据里的实际数字去核对、纠正；
-- 每个实验先写预测再运行，一次只改一个条件、要有对照；
-- 设计题先讨论，不直接给答案；
-- 概念小结用学生自己的原话，记下“原来以为……，后来改成……”；
-- 报告如实写 AI 做了什么，最后转 Word 并抽查数字。
+> 请按 `pbl-coach` 陪我学这一讲。先读工作单，不看教师参考，不跑实验。先让我用自己的话说说：这讲要回答什么问题？
 
-用法：在仓库根目录打开 Claude Code，说“带我学第 12 讲”“复习第 9 讲”“帮我准备翻转课堂汇报”之类的话即可触发。各阶段的问法、实验对照表、概念小结表、报告大纲等模板在 [`references/`](.claude/skills/pbl-coach/references)。
+## 课程索引
 
-## 工具
+| 讲次 | 课程材料与运行说明 | 作业 |
+| --- | --- | --- |
+| 02 | [变量类型与数据类型](lessons/02-data-types) | [作业](lessons/02-data-types/report/第2课理解数据.docx) · [白板讲稿](lessons/02-data-types/report/whiteboard-script.md) |
+| 04 | [高维数据与降维（PCA / UMAP）](lessons/04-high-dimension-reduction) | [工作页](lessons/04-high-dimension-reduction/report/高维数据与降维_学生工作页作答.docx) |
+| 05 | [统计检验与假设设计](lessons/05-hypothesis-testing) | [作答](lessons/05-hypothesis-testing/report/学生作答.md) |
+| 06 | [多重检验校正](lessons/06-multiple-testing) | [报告](lessons/06-multiple-testing/report/第五课作业_多重检验校正.md) |
+| 07 | [机器学习基础与朴素贝叶斯](lessons/07-naive-bayes) | [报告](lessons/07-naive-bayes/report/第7讲作业_朴素贝叶斯.docx) |
+| 08 | [线性模型、LDA 与 Logistic Regression](lessons/08-linear-models) | 仅课程材料 |
+| 09 | [SVM 与 Margin](lessons/09-svm-margin) | [报告](lessons/09-svm-margin/report/第9讲作业_SVM与Margin.md) · [白板讲稿](lessons/09-svm-margin/report/口语稿_白板讲解.md) |
+| 10 | [集成学习与 Bootstrapping](lessons/10-ensemble-bootstrap) | [CTG 最终报告](lessons/10-ensemble-bootstrap/report/作业报告_集成学习与Bootstrapping_CTG.md) |
+| 11 | [欠拟合与过拟合的识别](lessons/11-over-fitting) | [报告](lessons/11-over-fitting/report/第11讲作业_欠拟合与过拟合.md) |
 
-[`tools/md2docx.py`](tools/md2docx.py)：把 Markdown 作业报告转成排好版的 Word（封面、目录带页码、三线表、图注编号、页眉页脚），详见 [`tools/README.md`](tools/README.md)。
+索引只列已入库的讲次，按实际授课编号；第 6 讲的报告保留原文件名“第五课”。
 
-```bash
-python tools/md2docx.py lessons/11-over-fitting/report/第11讲作业_欠拟合与过拟合.md --toc
-```
+## 复现与工具
 
-需要 `pandoc` ≥ 3；装了 LibreOffice 时会顺带算好目录页码。
-
-## 每讲目录结构
-
-```
-lessons/NN-主题/
-├── README.md        # 本讲说明、数据来源、怎么运行
-├── pbl/             # 课堂材料：工作单、教师参考、slides、实验设计（第 11 讲起直接放在本讲根目录）
-├── data/            # 数据 + data/README.md（大文件不入库）
-├── src/             # 我的分析脚本、notebook
-├── notes/           # 学习日志、概念小结草稿
-├── outputs/
-│   ├── figures/     # 生成的图
-│   └── results/     # 生成的表 / json
-└── report/          # 作业报告（md / docx / pdf）
-```
-
-## 约定
-
-- 一讲一个目录，命名 `NN-英文短名`，两位数编号保证排序正常。
-- 老师给的课程材料只读不改，自己的代码和结果放 `src/`、`outputs/`、`notes/`、`report/`。
-- 只提交原件和代码；`.zip` 打包件、`__pycache__`、日志、Office 临时文件不入库。第 11 讲课程脚本的运行结果写到根目录 `.tmp/`，也不入库。
-- 超过 10MB 的数据不入库，写在 `data/README.md` 里说明来源和获取方式。
-- 报告的不同版本用 git 管理，不要再存 `-v2`、`_修订版` 副本。
-- commit 信息格式：`[L09] 导入 SVM 作业报告`。
-
-## 环境
+先读各讲 `README.md`，按本讲说明选数据、装依赖和运行。仓库根目录的通用环境可用以下命令创建；如果某讲有单独的 `requirements.txt`，以该讲说明为准。
 
 ```bash
-python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
 ```
 
-各讲如有额外依赖，见该讲的 `requirements.txt`。
+[`md2docx.py`](tools/md2docx.py) 可把 Markdown 报告转成 Word。下面的示例输出到新文件，不覆盖原报告：
+
+```bash
+python tools/md2docx.py 'lessons/11-over-fitting/report/第11讲作业_欠拟合与过拟合.md' \
+  --toc -o '第11讲-试转.docx'
+```
+
+转换需要 Pandoc；可选用 LibreOffice 估算目录页码，提交前可在 Word 中更新。详见[工具说明](tools/README.md)。
+
+## 目录约定
+
+- `lessons/NN-主题/`：每讲一目录。课程材料通常在 `pbl/` 或本讲根目录；`data/` 放数据及来源说明，`src/` 或 `scripts/` 放代码，`outputs/` 放保留的图表与结果，`notes/` 放学习笔记，`report/` 放报告和讲稿。不是每讲都有所有目录。
+- `tools/`：各讲通用工具。`.claude/skills/pbl-coach/`：陪练规则、模板和检查脚本。
+- 原始课程材料只读；临时运行结果、缓存、Office 临时文件和整包备份不入库。超过 10 MB 的数据在数据说明中写明来源和获取方式。报告版本优先用 Git 历史管理。
